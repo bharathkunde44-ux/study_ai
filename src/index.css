@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — Apple-Style Light & Dark Experience
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Typography */
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Outfit', system-ui, sans-serif;
+    --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+    /* Light Theme (Default / Root) */
+    --color-base: #f5f5f7;
+    --color-surface-0: #ffffff;
+    --color-surface-1: #fbfbfd;
+    --color-surface-2: #f0f0f4;
+    --color-surface-3: #e5e5ea;
+
+    --color-accent: #0071e3;
+    --color-accent-hover: #0077ed;
+    --color-accent-soft: rgba(0, 113, 227, 0.08);
+    --color-accent-border: rgba(0, 113, 227, 0.2);
+
+    --color-text-primary: #1d1d1f;
+    --color-text-secondary: #6e6e73;
+    --color-text-muted: #86868b;
+    --color-border: rgba(0, 0, 0, 0.08);
+    --color-border-subtle: rgba(0, 0, 0, 0.04);
+
+    /* Glass & Shadows */
+    --glass-bg: rgba(255, 255, 255, 0.78);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --glass-input-bg: rgba(255, 255, 255, 0.9);
+
+    --shadow-elevated: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    --shadow-floating: 0 12px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.03);
+    --shadow-inset-glow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    /* Transition Curves */
+    --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Dark Theme */
+  .dark {
+    --color-base: #0a0a0c;
+    --color-surface-0: #141416;
+    --color-surface-1: #1a1a1e;
+    --color-surface-2: #222228;
+    --color-surface-3: #2c2c34;
+
+    --color-accent: #0a84ff;
+    --color-accent-hover: #409cff;
+    --color-accent-soft: rgba(10, 132, 255, 0.12);
+    --color-accent-border: rgba(10, 132, 255, 0.3);
+
+    --color-text-primary: #f5f5f7;
+    --color-text-secondary: #a1a1a6;
+    --color-text-muted: #6e6e73;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-subtle: rgba(255, 255, 255, 0.04);
+
+    /* Glass & Shadows */
+    --glass-bg: rgba(20, 20, 24, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-input-bg: rgba(26, 26, 30, 0.85);
+
+    --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-floating: 0 20px 50px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-inset-glow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-base);
+    color: var(--color-text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.3s var(--ease-apple), color 0.3s var(--ease-apple);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(142, 142, 147, 0.5);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes neural-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s var(--ease-apple) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s var(--ease-apple) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s var(--ease-apple) both;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.animate-neural-pulse {
+  animation: neural-pulse 1.5s ease-out infinite;
+}
+
+/* ============================================================
+   APPLE FROSTED GLASS & SURFACE SYSTEM
+   ============================================================ */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-elevated), var(--shadow-inset-glow);
+  transition: background 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
+}
+
+.glass-panel-interactive {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-elevated);
+  transition: all 0.25s var(--ease-apple);
+}
+
+.glass-panel-interactive:hover {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), var(--shadow-inset-glow);
+  transform: translateY(-2px);
+}
+
+.glass-input {
+  background: var(--glass-input-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-elevated), var(--shadow-inset-glow);
+  transition: all 0.25s var(--ease-apple);
+}
+
+.glass-input:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft), var(--shadow-elevated);
+}
+
+.premium-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-floating), var(--shadow-inset-glow);
+  transition: background 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
+}
+
+.cinematic-shadow {
+  box-shadow: var(--shadow-floating);
+}
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+
+.gradient-text-friendly {
+  background: linear-gradient(135deg, #0071e3 0%, #30b0c7 50%, #5856d6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-academic {
+  background: linear-gradient(135deg, #5856d6 0%, #0071e3 50%, #1d1d1f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .gradient-text-friendly {
+  background: linear-gradient(135deg, #0a84ff 0%, #66d4cf 50%, #5e5ce6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .gradient-text-academic {
+  background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 50%, #f5f5f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   DEPTH LAYERS
+   ============================================================ */
+
+.layer-3d-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MARKDOWN / PROSE STYLING
+   ============================================================ */
+
+.prose-custom {
+  color: var(--color-text-primary);
+  max-width: none;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.prose-custom p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.prose-custom h1, .prose-custom h2, .prose-custom h3, .prose-custom h4 {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  font-family: var(--font-heading);
+}
+
+.prose-custom h1 { font-size: 1.45rem; }
+.prose-custom h2 { font-size: 1.22rem; }
+.prose-custom h3 { font-size: 1.08rem; }
+
+.prose-custom ul, .prose-custom ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.prose-custom ul { list-style-type: disc; }
+.prose-custom ol { list-style-type: decimal; }
+
+.prose-custom li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-custom blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  margin: 1rem 0;
+  background: var(--color-accent-soft);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.prose-custom table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+}
+
+.prose-custom th, .prose-custom td {
+  border: 1px solid var(--color-border);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+
+.prose-custom th {
+  background: var(--color-surface-2);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.prose-custom tr:nth-child(even) {
+  background: var(--color-surface-1);
+}
+
+.prose-custom code:not(pre code) {
+  background: var(--color-surface-2);
+  color: var(--color-accent);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(--font-mono);
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-pulse-glow,
+  .animate-float-slow,
+  .animate-fade-up,
+  .animate-scale-in,
+  .animate-breathe,
+  .animate-neural-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   KATEX — DARK THEME OVERRIDES
+   ============================================================ */
+
+/* Force KaTeX text to inherit the app's foreground colour */
+.katex,
+.katex * {
+  color: var(--color-text-primary, #e2e8f0) !important;
+}
+
+/* Block / display math: center it and add breathing room */
+.katex-display {
+  overflow-x: auto;          /* long equations scroll instead of breaking layout */
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  margin: 0.75rem 0;
+  text-align: center;
+}
+
+/* Inline math sits flush with surrounding text */
+.katex-inline {
+  vertical-align: baseline;
+}
+
+/* Override KaTeX's default white-coloured borders/rules */
+.katex .frac-line,
+.katex .overline .overline-line,
+.katex .underline .underline-line {
+  background: var(--color-text-primary, #e2e8f0) !important;
+}
+
+/* Optional: tighten up the KaTeX font size so it matches prose */
+.prose-custom .katex {
+  font-size: 1em;
+}
